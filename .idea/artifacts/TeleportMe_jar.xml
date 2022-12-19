@@ -1,0 +1,8 @@
+<component name="ArtifactManager">
+  <artifact type="jar" name="TeleportMe:jar">
+    <output-path>$PROJECT_DIR$/../TeleportMe.jar</output-path>
+    <root id="archive" name="TeleportMe.jar">
+      <element id="module-output" name="TeleportMe" />
+    </root>
+  </artifact>
+</component>
