@@ -65,9 +65,9 @@ public class TeleportUtils {
 		if(world.equals(World.Environment.NORMAL)) {
 			if (configGetter.getConfig().getBoolean("CustomDistance")) { // If they want to limit the distance
 
-				x = random.nextInt(configGetter.getConfig().getInt("WorldDistance"));
+				x = random.nextInt(configGetter.getConfig().getInt("WorldDistance", 10000));
 
-				z = random.nextInt(configGetter.getConfig().getInt("WorldDistance"));
+				z = random.nextInt(configGetter.getConfig().getInt("WorldDistance", 10000));
 
 			} else if (!configGetter.getConfig().getBoolean("CustomDistance")) { // If they dont
 
@@ -81,9 +81,9 @@ public class TeleportUtils {
 		if(world.equals(World.Environment.NETHER)) {
 			if (configGetter.getConfig().getBoolean("CustomDistance")) { // If they want to limit the distance
 
-				x = random.nextInt(configGetter.getConfig().getInt("NetherDistance"));
+				x = random.nextInt(configGetter.getConfig().getInt("NetherDistance", 5000));
 
-				z = random.nextInt(configGetter.getConfig().getInt("NetherDistance"));
+				z = random.nextInt(configGetter.getConfig().getInt("NetherDistance", 5000));
 
 			} else if (!configGetter.getConfig().getBoolean("CustomDistance")) {
 
