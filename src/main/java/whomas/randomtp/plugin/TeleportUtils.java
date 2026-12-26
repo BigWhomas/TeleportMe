@@ -12,6 +12,7 @@ import java.util.HashSet;
 
 import java.util.Objects;
 import java.util.Random;
+import java.util.stream.IntStream;
 
 public class TeleportUtils {
 
@@ -51,9 +52,9 @@ public class TeleportUtils {
 
 		// Generate Random Location
 
-		Random random = new Random();
-
 		var world = player.getWorld().getEnvironment();
+
+		Random random = new Random();
 
 		int x = 0;
 
@@ -84,23 +85,44 @@ public class TeleportUtils {
 
 				z = random.nextInt(configGetter.getConfig().getInt("NetherDistance"));
 
-				y = random.nextInt(32,120);
+			} else if (!configGetter.getConfig().getBoolean("CustomDistance")) {
+
+				x = random.nextInt(1000);
+
+				z = random.nextInt(1000);
+
+			}
+
+			for (int checkY = 32; checkY < 121; checkY++) {
+				Location randomLocation = new Location(player.getWorld(), x + 0.5, checkY, z + 0.5);
+				if (isLocationSafe(randomLocation)) {
+					return randomLocation;
+				}
+			}
+			return null;
+		}
+
+		if(world.equals(World.Environment.THE_END)) {
+			if (configGetter.getConfig().getBoolean("CustomDistance")) { // If they want to limit the distance
+
+				x = random.nextInt(configGetter.getConfig().getInt("EndDistance", 5000));
+
+				z = random.nextInt(configGetter.getConfig().getInt("EndDistance", 5000));
 
 			} else if (!configGetter.getConfig().getBoolean("CustomDistance")) {
 
-				x = random.nextInt(500); 
+				x = random.nextInt(2001, 4005);
 
-				z = random.nextInt(500);
-
-				y = random.nextInt(32,120);
+				z = random.nextInt(2001, 4005);
 
 			}
+
 		}
 
 
 		Location randomLocation = new Location(player.getWorld(), x + 0.5, y, z + 0.5);
 
-		if (world.equals(World.Environment.NORMAL)) {
+		if (world.equals(World.Environment.NORMAL) || (world.equals(World.Environment.THE_END))) {
 			y = Objects.requireNonNull(randomLocation.getWorld()).getHighestBlockYAt(randomLocation);
 		}
 
@@ -112,18 +134,13 @@ public class TeleportUtils {
 
 	public static Location findSafeLocation(Player player) {
 
-		Location randomLocation = generateLocation(player);
-
-		while (!isLocationSafe(randomLocation)) {
-
-			// Keep looking for a safe location
-
-			randomLocation = generateLocation(player);
-			//randomLocation.getWorld().regenerateChunk(randomLocation.getChunk().getX(), randomLocation.getChunk().getZ());
-
-		}
-
-		return randomLocation;
+		for (int retry = 0; retry < 10; retry++) {
+				Location randomLocation = generateLocation(player);
+					if (randomLocation != null && isLocationSafe(randomLocation)) {
+						return randomLocation;
+					}
+			}
+		return null;
 
 	}
 

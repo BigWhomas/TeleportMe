@@ -8,7 +8,7 @@
 #                    |_|                                                      
 #
 
-Version: 19
+Version: 201
 
 ######################
 ####Customization##### 
@@ -43,9 +43,12 @@ WorldDistance: 10000
 
 NetherDistance: 10000
 
-# Enables Random TP In The Nether [Experimental]
+EndDistance: 10000
 
+# Enables Experimental Random TP In The End, Nether, or Both
 NetherTP: true
+
+EndTP: True
 
 # Allows You To Enter Custom World Names For Each World [Dont Change Unless You Have Custom Worlds]
 
@@ -53,7 +56,7 @@ Overworld: World
 
 Nether: World_Nether
 
-TheEnd: World_The_End # The End Is In A Worse State For Random TP Than The Nether So Will Most Likely Stay Blocked For Now
+TheEnd: World_The_End
 
 # Set Amount Of Player Houses
 

@@ -1,6 +1,6 @@
 main: whomas.randomtp.plugin.TeleportMe
 name: TeleportMe
-version: 1.8.0.3
+version: 2.0.1
 api-version: 1.21
 author: BigWhomas
 description: A random teleportation plugin.
