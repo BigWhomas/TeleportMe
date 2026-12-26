@@ -45,7 +45,7 @@ NetherDistance: 10000
 
 # Enables Random TP In The Nether [Experimental]
 
-NetherTP: false
+NetherTP: true
 
 # Allows You To Enter Custom World Names For Each World [Dont Change Unless You Have Custom Worlds]
 

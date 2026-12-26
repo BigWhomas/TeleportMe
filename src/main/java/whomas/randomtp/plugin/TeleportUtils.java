@@ -3,7 +3,7 @@ package whomas.randomtp.plugin;
 import org.bukkit.Location;
 
 import org.bukkit.Material;
-
+import org.bukkit.World;
 import org.bukkit.block.Block;
 
 import org.bukkit.entity.Player;
@@ -39,6 +39,12 @@ public class TeleportUtils {
 		
 		bad_blocks.add(Material.MAGMA_BLOCK);
 
+		bad_blocks.add(Material.WATER);
+
+		bad_blocks.add(Material.SWEET_BERRY_BUSH);
+
+		bad_blocks.add(Material.POWDER_SNOW);
+
 	}
 
 	public static Location generateLocation(Player player) {
@@ -47,20 +53,20 @@ public class TeleportUtils {
 
 		Random random = new Random();
 
+		var world = player.getWorld().getEnvironment();
+
 		int x = 0;
 
 		int z = 0;
 
 		int y = 0;
-		
-		if(player.getWorld().getName().equals("world")) {
+
+		if(world.equals(World.Environment.NORMAL)) {
 			if (configGetter.getConfig().getBoolean("CustomDistance")) { // If they want to limit the distance
 
 				x = random.nextInt(configGetter.getConfig().getInt("WorldDistance"));
 
 				z = random.nextInt(configGetter.getConfig().getInt("WorldDistance"));
-
-				y = 150;
 
 			} else if (!configGetter.getConfig().getBoolean("CustomDistance")) { // If they dont
 
@@ -68,19 +74,17 @@ public class TeleportUtils {
 
 				z = random.nextInt(25000);
 
-				y = 150;
-
 			}
 		}
 
-		if(player.getWorld().getName().equals("world_nether")) {
+		if(world.equals(World.Environment.NETHER)) {
 			if (configGetter.getConfig().getBoolean("CustomDistance")) { // If they want to limit the distance
 
 				x = random.nextInt(configGetter.getConfig().getInt("NetherDistance"));
 
 				z = random.nextInt(configGetter.getConfig().getInt("NetherDistance"));
 
-				y = 85;
+				y = random.nextInt(32,120);
 
 			} else if (!configGetter.getConfig().getBoolean("CustomDistance")) {
 
@@ -88,15 +92,17 @@ public class TeleportUtils {
 
 				z = random.nextInt(500);
 
-				y = 85;
+				y = random.nextInt(32,120);
 
 			}
 		}
 
 
-		Location randomLocation = new Location(player.getWorld(), x, y, z);
+		Location randomLocation = new Location(player.getWorld(), x + 0.5, y, z + 0.5);
 
-		y = Objects.requireNonNull(randomLocation.getWorld()).getHighestBlockYAt(randomLocation);
+		if (world.equals(World.Environment.NORMAL)) {
+			y = Objects.requireNonNull(randomLocation.getWorld()).getHighestBlockYAt(randomLocation);
+		}
 
 		randomLocation.setY(y+1);
 
@@ -113,8 +119,6 @@ public class TeleportUtils {
 			// Keep looking for a safe location
 
 			randomLocation = generateLocation(player);
-			randomLocation.getChunk().setForceLoaded(true);
-			randomLocation.getChunk().load(true);
 			//randomLocation.getWorld().regenerateChunk(randomLocation.getChunk().getX(), randomLocation.getChunk().getZ());
 
 		}
@@ -141,7 +145,7 @@ public class TeleportUtils {
 
 		// Check to see if the surroundings are safe or not
 
-		return !(bad_blocks.contains(below.getType())) || (block.getType().isSolid()) || (above.getType().isSolid());
+		return !(bad_blocks.contains(below.getType())) && below.getType().isSolid() && !(block.getType().isSolid()) && !(bad_blocks.contains(block.getType())) && !(above.getType().isSolid()) && !(bad_blocks.contains(above.getType()));
 
 	}
 

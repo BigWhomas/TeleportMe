@@ -1,9 +1,10 @@
 plugins {
     java
+    id("xyz.jpenilla.run-paper") version "3.2.0"
 }
 
 group = "whomas.randomtp"
-version = "2.0.0"
+version = "2.0.1"
 
 repositories {
     mavenCentral()
@@ -22,4 +23,10 @@ java {
 
 tasks.withType<JavaCompile>().configureEach {
     options.encoding = "UTF-8"
+}
+
+tasks {
+    runServer {
+        minecraftVersion("1.21.11")
+    }
 }
