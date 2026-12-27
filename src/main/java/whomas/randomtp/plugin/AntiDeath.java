@@ -68,7 +68,7 @@ public class AntiDeath implements Listener {
 	@EventHandler
 	public void onCommand(PlayerCommandPreprocessEvent event) {
 		Player player = event.getPlayer();
-		if(event.getMessage().equalsIgnoreCase("/tpme temp")) {
+		if(configGetter.getConfig().getBoolean("TPTempEnabled") && event.getMessage().equalsIgnoreCase("/tpme temp") && player.hasPermission("player.TMP")) {
 			temploc.put(player, player.getLocation());		
 			back.remove(player);
 		}

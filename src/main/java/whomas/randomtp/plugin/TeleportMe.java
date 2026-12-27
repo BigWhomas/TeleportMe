@@ -33,7 +33,8 @@ public class TeleportMe extends JavaPlugin {
 	public Permission playerPerm14 = new Permission("player.ListWarps");
 	public Permission playerPerm15 = new Permission("player.DelHome");
 	public Permission PlayerPerm16 = new Permission("player.TPA");
-	
+	public Permission PlayerPerm17 = new Permission("player.DelWarp");
+
 	@Override
 	public void onEnable() {
 		
@@ -57,6 +58,7 @@ public class TeleportMe extends JavaPlugin {
 		pm.addPermission(playerPerm14);
 		pm.addPermission(playerPerm15);
 		pm.addPermission(PlayerPerm16);
+		pm.addPermission(PlayerPerm17);
 		//Creates an instance of the main class within each class
 		new AntiDeath(this);
 		new TeleportUtils(this);

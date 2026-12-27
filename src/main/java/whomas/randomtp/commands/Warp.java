@@ -142,8 +142,8 @@ public class Warp implements CommandExecutor {
 //########################################################################################################################################################################################################
 
 						if (args[0].equalsIgnoreCase("delete")) {
-							if (configGetter.getConfig().getBoolean("DelHomeEnabled")) {
-								if (p.hasPermission("player.DelHome")) {
+							if (configGetter.getConfig().getBoolean("DelWarpEnabled")) {
+								if (p.hasPermission("player.DelWarp")) {
 									if (args.length == 2) {
 										String warpname = args[1].toLowerCase();
 										Location location = (Location) WarpConfig.get().get("Warps" + "." + warpname);

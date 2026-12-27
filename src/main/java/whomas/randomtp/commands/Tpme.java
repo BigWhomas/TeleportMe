@@ -109,7 +109,7 @@ public class Tpme implements CommandExecutor {
 
 						if (args[0].equalsIgnoreCase("temp")) {
 							if (configGetter.getConfig().getBoolean("TPTempEnabled")) {
-								if (p.hasPermission("player.TPR")) {
+								if (p.hasPermission("player.TMP")) {
 									if (AntiDeath.temploc.containsKey(p)) {
 										if (configGetter.getConfig().getBoolean("TmpSaved")) {
 											p.sendMessage(ChatColor.valueOf(prefixColour) + prefix
@@ -142,7 +142,7 @@ public class Tpme implements CommandExecutor {
 										if (configGetter.getConfig().getBoolean("TPTemp")) {
 											p.sendMessage(ChatColor.valueOf(prefixColour) + prefix
 													+ ChatColor.valueOf(messageColour)
-													+ " Your one time teleport has been used.");
+													+ "Your one time teleport has been used.");
 										}
 										if (p.hasPermission("player.GoBack")) {
 											AntiDeath.back.put(p, ogloc);
@@ -237,12 +237,12 @@ public class Tpme implements CommandExecutor {
 									int x = ogloc.getBlockX();
 									int y = ogloc.getBlockY();
 									int z = ogloc.getBlockZ();
-									Biome biome = ogworl.getBiome(ogloc.getBlockX(), ogloc.getBlockY(),
-											ogloc.getBlockZ());
+									Biome biome = ogworl.getBiome(x,y,z);
+									String biomeName = biome.getKey().getKey().replace('_',' ');
 									if (configGetter.getConfig().getBoolean("DisplayCoords")) {
 										p.sendMessage(ChatColor.valueOf(prefixColour) + prefix
 												+ ChatColor.valueOf(messageColour) + "X: " + x + " " + "Y: " + y + " "
-												+ "Z: " + z + " " + "Biome: " + biome);
+												+ "Z: " + z + " " + "Biome: " + biomeName);
 									} else {
 
 										p.sendMessage(ChatColor.valueOf(prefixColour) + prefix + ChatColor.RED

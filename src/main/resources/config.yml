@@ -23,7 +23,7 @@ Prefix: "[TPME] "
 
 # Changes colour of plugins prefix
 
-PrefixHex: "WHITE"
+PrefixColour: "WHITE"
 
 # Changes colour of chat message
 
@@ -147,6 +147,10 @@ SetWarpEnabled: true
 # Toggles warp command
 # Eg; true = On / false = off
 GoWarpEnabled: true
+
+# Toggles delete warp command
+# Eg; true = On/ false = off
+DelWarpEnabled: true
 
 ## Misc Commands ##
 
@@ -308,6 +312,10 @@ ConfigUpdate: true
 # player.GoWarp
 
 # Allows Player To Warp To Defined Locations
+
+# player.DelWarp
+
+# Allows Player To Delete Their Warps
 
 # player.UpdateWarning
 
