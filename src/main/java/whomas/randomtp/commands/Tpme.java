@@ -84,12 +84,13 @@ public class Tpme implements CommandExecutor {
 															+ "Teleport Successful, You have travelled "
 															+ (int) randomLocation.distance(oldloc)
 															+ " Blocks Away From Your Previous Location.");
-													if (p.hasPermission("player.GoBack")) {
-														AntiDeath.back.put(p, oldloc);
-														p.sendMessage(ChatColor.valueOf(prefixColour) + prefix
-																+ ChatColor.valueOf(messageColour)
-																+ "Do /tpme back to return to your previous location");
-													}
+
+												}
+												if (p.hasPermission("player.GoBack")) {
+													AntiDeath.back.put(p.getUniqueId(), oldloc);
+													p.sendMessage(ChatColor.valueOf(prefixColour) + prefix
+															+ ChatColor.valueOf(messageColour)
+															+ "Do /tpme back to return to your previous location");
 												}
 											}
 										}.runTaskLater(configGetter, CustomDelay);
@@ -118,7 +119,7 @@ public class Tpme implements CommandExecutor {
 						if (args[0].equalsIgnoreCase("temp")) {
 							if (configGetter.getConfig().getBoolean("TPTempEnabled")) {
 								if (p.hasPermission("player.TMP")) {
-									if (AntiDeath.temploc.containsKey(p)) {
+									if (AntiDeath.temploc.containsKey(p.getUniqueId())) {
 										if (configGetter.getConfig().getBoolean("TmpSaved")) {
 											p.sendMessage(ChatColor.valueOf(prefixColour) + prefix
 													+ ChatColor.valueOf(messageColour)
@@ -146,17 +147,17 @@ public class Tpme implements CommandExecutor {
 						if (args[0].equalsIgnoreCase("gotemp")) {
 							if (configGetter.getConfig().getBoolean("TPTempEnabled")) {
 								if (p.hasPermission("player.TPTemp")) {
-									if (AntiDeath.temploc.containsKey(p)) {
+									if (AntiDeath.temploc.containsKey(p.getUniqueId())) {
 										if (configGetter.getConfig().getBoolean("TPTemp")) {
 											p.sendMessage(ChatColor.valueOf(prefixColour) + prefix
 													+ ChatColor.valueOf(messageColour)
 													+ "Your one time teleport has been used.");
 										}
 										if (p.hasPermission("player.GoBack")) {
-											AntiDeath.back.put(p, ogloc);
+											AntiDeath.back.put(p.getUniqueId(), ogloc);
 										}
-										p.teleport(AntiDeath.temploc.get(p));
-										AntiDeath.temploc.remove(p);
+										p.teleport(AntiDeath.temploc.get(p.getUniqueId()));
+										AntiDeath.temploc.remove(p.getUniqueId());
 									} else {
 										p.sendMessage(ChatColor.valueOf(prefixColour) + prefix + ChatColor.RED
 												+ "Oops, it doesn't look like you have a location saved.");
@@ -179,9 +180,9 @@ public class Tpme implements CommandExecutor {
 						if (args[0].equalsIgnoreCase("death")) {
 							if (configGetter.getConfig().getBoolean("TpdeathEnabled")) {
 								if (p.hasPermission("player.TpDeath")) {
-									if (AntiDeath.death.containsKey(p)) {
-										p.teleport(AntiDeath.death.get(p));
-										AntiDeath.death.remove(p);
+									if (AntiDeath.death.containsKey(p.getUniqueId())) {
+										p.teleport(AntiDeath.death.get(p.getUniqueId()));
+										AntiDeath.death.remove(p.getUniqueId());
 										if (configGetter.getConfig().getBoolean("DisplayDeathloc")) {
 											p.sendMessage(ChatColor.valueOf(prefixColour) + prefix
 													+ ChatColor.valueOf(messageColour) + "Returned to death location.");
@@ -209,9 +210,9 @@ public class Tpme implements CommandExecutor {
 						if (args[0].equalsIgnoreCase("back")) {
 							if (configGetter.getConfig().getBoolean("GobackEnabled")) {
 								if (p.hasPermission("player.GoBack")) {
-									if (AntiDeath.back.containsKey(p)) {
-										p.teleport(AntiDeath.back.get(p));
-										AntiDeath.back.remove(p);
+									if (AntiDeath.back.containsKey(p.getUniqueId())) {
+										p.teleport(AntiDeath.back.get(p.getUniqueId()));
+										AntiDeath.back.remove(p.getUniqueId());
 										if (configGetter.getConfig().getBoolean("DisplaySuccess")) {
 											p.sendMessage(ChatColor.valueOf(prefixColour) + prefix
 													+ ChatColor.valueOf(messageColour)
