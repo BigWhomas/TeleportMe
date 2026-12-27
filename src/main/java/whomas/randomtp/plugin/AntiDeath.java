@@ -14,10 +14,10 @@ import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerRespawnEvent;
 
 public class AntiDeath implements Listener {
-	public static HashMap<UUID, Location> back = new HashMap<UUID, Location>();
-	public static HashMap<UUID, Location> death = new HashMap<UUID, Location>();
-	public static HashMap<UUID, Location> temploc = new HashMap<UUID, Location>();
-	public static HashMap<UUID, UUID> tpaloc = new HashMap<UUID, UUID>();
+	public static HashMap<UUID, Location> back = new HashMap<>();
+	public static HashMap<UUID, Location> death = new HashMap<>();
+	public static HashMap<UUID, Location> temploc = new HashMap<>();
+	public static HashMap<UUID, UUID> tpaloc = new HashMap<>();
 	TeleportMe configGetter;
 	public AntiDeath(TeleportMe plugin) {
 		plugin.getServer().getPluginManager().registerEvents(this, plugin);
