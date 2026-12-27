@@ -8,11 +8,15 @@ import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitRunnable;
 
 import whomas.randomtp.plugin.AntiDeath;
 import whomas.randomtp.plugin.TeleportMe;
 import whomas.randomtp.plugin.TeleportUtils;
+
+import static org.bukkit.potion.PotionEffectType.FIRE_RESISTANCE;
 
 public class Tpme implements CommandExecutor {
 	TeleportMe configGetter;
@@ -64,12 +68,16 @@ public class Tpme implements CommandExecutor {
 
 										int CustomDelay = configGetter.getConfig().getInt("DelayTime");
 										int WaitTime = CustomDelay / 20;
+										int FireRes = configGetter.getConfig().getInt("FireResDuration", 200);
 										p.sendMessage(ChatColor.valueOf(prefixColour) + prefix
 												+ ChatColor.valueOf(messageColour) + "Please Wait " + WaitTime
 												+ " Seconds");
 										new BukkitRunnable() {
 											public void run() {
 												p.teleport(randomLocation);
+												if (pworld.equalsIgnoreCase(nether)) {
+													p.addPotionEffect(new PotionEffect(FIRE_RESISTANCE, FireRes,0));
+												}
 												if (configGetter.getConfig().getBoolean("TeleportDistance")) {
 													p.sendMessage(ChatColor.valueOf(prefixColour) + prefix
 															+ ChatColor.valueOf(messageColour)

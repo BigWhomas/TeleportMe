@@ -8,7 +8,7 @@
 #                    |_|                                                      
 #
 
-Version: 201
+Version: 202
 
 ######################
 ####Customization##### 
@@ -33,9 +33,17 @@ MessageColour: "GREEN"
 
 DelayTime: 200
 
+# Sets Duration For Fire Resistance After Nether RTP
+
+FireResDuration: 200
+
 # Enables The Use Of A Custom Radius
 
 CustomDistance: true
+
+# Allows RTP To Place The Player in Caves / Locations Other Than Just The Surface
+
+DeepRTP: false
 
 # Set Maximum Teleport Radius For Random Teleport In Each World
 

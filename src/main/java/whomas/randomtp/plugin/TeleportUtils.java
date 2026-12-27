@@ -1,5 +1,6 @@
 package whomas.randomtp.plugin;
 
+import net.kyori.adventure.text.BlockNBTComponent;
 import org.bukkit.Location;
 
 import org.bukkit.Material;
@@ -62,18 +63,24 @@ public class TeleportUtils {
 
 		int y = 0;
 
+		int worlddist = Math.abs(configGetter.getConfig().getInt("WorldDistance", 25000));
+
+		int helldist = Math.abs(configGetter.getConfig().getInt("NetherDistance", 5000));
+
+		int enddist = Math.max(1,Math.abs(configGetter.getConfig().getInt("EndDistance", 5000)));
+
 		if(world.equals(World.Environment.NORMAL)) {
 			if (configGetter.getConfig().getBoolean("CustomDistance")) { // If they want to limit the distance
 
-				x = random.nextInt(configGetter.getConfig().getInt("WorldDistance", 10000));
+				x = random.nextInt(-worlddist, worlddist + 1);
 
-				z = random.nextInt(configGetter.getConfig().getInt("WorldDistance", 10000));
+				z = random.nextInt(-worlddist, worlddist + 1);
 
 			} else if (!configGetter.getConfig().getBoolean("CustomDistance")) { // If they dont
 
-				x = random.nextInt(25000); // 25000 is default
+				x = random.nextInt(-25000,25000); // 25000 is default
 
-				z = random.nextInt(25000);
+				z = random.nextInt(-25000,25000);
 
 			}
 		}
@@ -81,33 +88,28 @@ public class TeleportUtils {
 		if(world.equals(World.Environment.NETHER)) {
 			if (configGetter.getConfig().getBoolean("CustomDistance")) { // If they want to limit the distance
 
-				x = random.nextInt(configGetter.getConfig().getInt("NetherDistance", 5000));
+				x = random.nextInt(-helldist, helldist + 1);
 
-				z = random.nextInt(configGetter.getConfig().getInt("NetherDistance", 5000));
+				z = random.nextInt(-helldist, helldist + 1);
 
 			} else if (!configGetter.getConfig().getBoolean("CustomDistance")) {
 
-				x = random.nextInt(1000);
+				x = random.nextInt(-5000,5000);
 
-				z = random.nextInt(1000);
+				z = random.nextInt(-5000,5000);
 
 			}
 
-			for (int checkY = 32; checkY < 121; checkY++) {
-				Location randomLocation = new Location(player.getWorld(), x + 0.5, checkY, z + 0.5);
-				if (isLocationSafe(randomLocation)) {
-					return randomLocation;
-				}
-			}
-			return null;
+			return checkVerticalSlice(player, x, z, 32, 121);
 		}
 
 		if(world.equals(World.Environment.THE_END)) {
 			if (configGetter.getConfig().getBoolean("CustomDistance")) { // If they want to limit the distance
 
-				x = random.nextInt(configGetter.getConfig().getInt("EndDistance", 5000));
+				x = random.nextInt(enddist);
 
-				z = random.nextInt(configGetter.getConfig().getInt("EndDistance", 5000));
+				z = random.nextInt(enddist);
+
 
 			} else if (!configGetter.getConfig().getBoolean("CustomDistance")) {
 
@@ -116,14 +118,25 @@ public class TeleportUtils {
 				z = random.nextInt(2001, 4005);
 
 			}
+			if (random.nextBoolean()) {
+				x = -x;
+			}
+			if (random.nextBoolean()) {
+				z = -z;
+			}
+
 
 		}
 
 
 		Location randomLocation = new Location(player.getWorld(), x + 0.5, y, z + 0.5);
 
-		if (world.equals(World.Environment.NORMAL) || (world.equals(World.Environment.THE_END))) {
+		if (world.equals(World.Environment.NORMAL) && !configGetter.getConfig().getBoolean("DeepRTP")|| (world.equals(World.Environment.THE_END))) {
 			y = Objects.requireNonNull(randomLocation.getWorld()).getHighestBlockYAt(randomLocation);
+		}
+		if (world.equals(World.Environment.NORMAL) && configGetter.getConfig().getBoolean("DeepRTP")) {
+			int surfaceY = player.getWorld().getHighestBlockYAt(randomLocation);
+			return checkVerticalSlice(player, x, z, random.nextInt(-58, Math.max(-57,surfaceY+2)), player.getWorld().getMaxHeight());
 		}
 
 		randomLocation.setY(y+1);
@@ -131,6 +144,18 @@ public class TeleportUtils {
 		return randomLocation;
 
 	}
+
+	private static Location checkVerticalSlice(Player player, int x, int z, int minY, int maxY) {
+
+		for (int checkY = minY; checkY < maxY; checkY++) {
+			Location randomLocation = new Location(player.getWorld(), x + 0.5, checkY, z + 0.5);
+			if (isLocationSafe(randomLocation)) {
+				return randomLocation;
+			}
+		}
+
+        return null;
+    }
 
 	public static Location findSafeLocation(Player player) {
 
