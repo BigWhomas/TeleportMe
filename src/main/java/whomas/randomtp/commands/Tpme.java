@@ -57,44 +57,45 @@ public class Tpme implements CommandExecutor {
 								if (p.hasPermission("player.TPME")) {
 									
 									if ( (pworld.equalsIgnoreCase(nether) && configGetter.getConfig().getBoolean("NetherTP")) || (pworld.equalsIgnoreCase(end) && configGetter.getConfig().getBoolean("EndTP")) || pworld.equalsIgnoreCase(overworld)) {
-
-										Location oldloc = p.getLocation();
-										Location randomLocation = TeleportUtils.findSafeLocation(p);
-
-										if (randomLocation == null) {
-											p.sendMessage(ChatColor.valueOf(prefixColour) + prefix + ChatColor.RED + "Unable to locate a safe RTP, please try again.");
-											return true;
-										}
-
-										int CustomDelay = configGetter.getConfig().getInt("DelayTime");
-										int WaitTime = CustomDelay / 20;
-										int FireRes = configGetter.getConfig().getInt("FireResDuration", 200);
 										p.sendMessage(ChatColor.valueOf(prefixColour) + prefix
-												+ ChatColor.valueOf(messageColour) + "Please Wait " + WaitTime
-												+ " Seconds");
-										new BukkitRunnable() {
-											public void run() {
-												p.teleport(randomLocation);
-												if (pworld.equalsIgnoreCase(nether)) {
-													p.addPotionEffect(new PotionEffect(FIRE_RESISTANCE, FireRes,0));
-												}
-												if (configGetter.getConfig().getBoolean("TeleportDistance")) {
-													p.sendMessage(ChatColor.valueOf(prefixColour) + prefix
-															+ ChatColor.valueOf(messageColour)
-															+ "Teleport Successful, You have travelled "
-															+ (int) randomLocation.distance(oldloc)
-															+ " Blocks Away From Your Previous Location.");
-
-												}
-												if (p.hasPermission("player.GoBack")) {
-													AntiDeath.back.put(p.getUniqueId(), oldloc);
-													p.sendMessage(ChatColor.valueOf(prefixColour) + prefix
-															+ ChatColor.valueOf(messageColour)
-															+ "Do /tpme back to return to your previous location");
-												}
-											}
-										}.runTaskLater(configGetter, CustomDelay);
+												+ ChatColor.valueOf(messageColour) + "Generating safe location");
+										Location oldloc = p.getLocation();
+										TeleportUtils.findSafeLocation(p, randomLocation -> {
+											if (randomLocation == null) {
+											p.sendMessage(ChatColor.valueOf(prefixColour) + prefix + ChatColor.RED + "Unable to locate a safe RTP, please try again.");
+											return;
 										}
+
+											int CustomDelay = configGetter.getConfig().getInt("DelayTime");
+											int WaitTime = CustomDelay / 20;
+											int FireRes = configGetter.getConfig().getInt("FireResDuration", 200);
+											p.sendMessage(ChatColor.valueOf(prefixColour) + prefix
+													+ ChatColor.valueOf(messageColour) + "Please Wait " + WaitTime
+													+ " Seconds");
+											new BukkitRunnable() {
+												public void run() {
+													p.teleport(randomLocation);
+													if (pworld.equalsIgnoreCase(nether)) {
+														p.addPotionEffect(new PotionEffect(FIRE_RESISTANCE, FireRes,0));
+													}
+													if (configGetter.getConfig().getBoolean("TeleportDistance")) {
+														p.sendMessage(ChatColor.valueOf(prefixColour) + prefix
+																+ ChatColor.valueOf(messageColour)
+																+ "Teleport Successful, You have travelled "
+																+ (int) randomLocation.distance(oldloc)
+																+ " Blocks Away From Your Previous Location.");
+
+													}
+													if (p.hasPermission("player.GoBack")) {
+														AntiDeath.back.put(p.getUniqueId(), oldloc);
+														p.sendMessage(ChatColor.valueOf(prefixColour) + prefix
+																+ ChatColor.valueOf(messageColour)
+																+ "Do /tpme back to return to your previous location");
+													}
+												}
+											}.runTaskLater(configGetter, CustomDelay);
+										});
+									}
 									else {
 										p.sendMessage(ChatColor.valueOf(prefixColour) + prefix + ChatColor.RED
 												+ "This command is not available within your world");

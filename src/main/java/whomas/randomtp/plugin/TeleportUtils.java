@@ -13,11 +13,14 @@ import java.util.HashSet;
 
 import java.util.Objects;
 import java.util.Random;
+import java.util.function.Consumer;
 import java.util.stream.IntStream;
 
 public class TeleportUtils {
 
 	static TeleportMe configGetter;
+
+	private static Random random = new Random();
 
 	public TeleportUtils(TeleportMe plugin) {
 
@@ -55,13 +58,9 @@ public class TeleportUtils {
 
 		var world = player.getWorld().getEnvironment();
 
-		Random random = new Random();
-
 		int x = 0;
 
 		int z = 0;
-
-		int y = 0;
 
 		int worlddist = Math.abs(configGetter.getConfig().getInt("WorldDistance", 25000));
 
@@ -100,7 +99,6 @@ public class TeleportUtils {
 
 			}
 
-			return checkVerticalSlice(player, x, z, 32, 121);
 		}
 
 		if(world.equals(World.Environment.THE_END)) {
@@ -128,8 +126,18 @@ public class TeleportUtils {
 
 		}
 
+		Location randomLocation = new Location(player.getWorld(), x + 0.5, 0, z + 0.5);
 
-		Location randomLocation = new Location(player.getWorld(), x + 0.5, y, z + 0.5);
+		return randomLocation;
+
+	}
+
+	private static Location stitchLocation(Player player, Location randomLocation) {
+
+		var world = player.getWorld().getEnvironment();
+		int y = 0;
+		int x = randomLocation.blockX();
+		int z = randomLocation.blockZ();
 
 		if (world.equals(World.Environment.NORMAL) && !configGetter.getConfig().getBoolean("DeepRTP")|| (world.equals(World.Environment.THE_END))) {
 			y = Objects.requireNonNull(randomLocation.getWorld()).getHighestBlockYAt(randomLocation);
@@ -138,11 +146,13 @@ public class TeleportUtils {
 			int surfaceY = player.getWorld().getHighestBlockYAt(randomLocation);
 			return checkVerticalSlice(player, x, z, random.nextInt(-58, Math.max(-57,surfaceY+2)), player.getWorld().getMaxHeight());
 		}
+		if (world.equals(World.Environment.NETHER)) {
+			return checkVerticalSlice(player, x, z, 32, 121);
+		}
 
 		randomLocation.setY(y+1);
 
 		return randomLocation;
-
 	}
 
 	private static Location checkVerticalSlice(Player player, int x, int z, int minY, int maxY) {
@@ -157,16 +167,30 @@ public class TeleportUtils {
         return null;
     }
 
-	public static Location findSafeLocation(Player player) {
+	public static void findSafeLocation(Player player, Consumer<Location> callback) {
 
-		for (int retry = 0; retry < 10; retry++) {
-				Location randomLocation = generateLocation(player);
-					if (randomLocation != null && isLocationSafe(randomLocation)) {
-						return randomLocation;
-					}
+		tryFindLocation(player, 10, callback);
+
+	}
+
+	public static void tryFindLocation(Player player, int attemptsLeft, Consumer<Location> callback) {
+		if (attemptsLeft <= 0) {
+			callback.accept(null);
+			return;
+		}
+		Location xzlocation = generateLocation(player);
+		player.getWorld().getChunkAtAsync(xzlocation, chunk -> {
+			Location finalLocation = stitchLocation(player, xzlocation);
+			if (finalLocation != null && isLocationSafe(finalLocation)) {
+				callback.accept(finalLocation);
+				return;
 			}
-		return null;
+			else  {
+				tryFindLocation(player, attemptsLeft - 1, callback);
+				return;
+			}
 
+		} );
 	}
 
 	public static boolean isLocationSafe(Location location) {
