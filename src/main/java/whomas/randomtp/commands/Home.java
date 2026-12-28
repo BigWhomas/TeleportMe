@@ -1,16 +1,18 @@
 package whomas.randomtp.commands;
 
-import java.util.Objects;
-import java.util.Set;
-
-import org.bukkit.ChatColor;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Location;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import whomas.randomtp.configs.CustomConfig;
+import whomas.randomtp.plugin.MessageUtils;
 import whomas.randomtp.plugin.TeleportMe;
+
+import java.util.Objects;
+import java.util.Set;
 
 public class Home implements CommandExecutor {
 	TeleportMe configGetter;
@@ -25,20 +27,15 @@ public class Home implements CommandExecutor {
 			return true;
 		{
 			Player p = (Player) sender;
-			String prefixColour = configGetter.getConfig().getString("PrefixColour", "WHITE");
-			String prefix = configGetter.getConfig().getString("Prefix");
-			String messageColour = configGetter.getConfig().getString("MessageColour", "GREEN");
 			String uuid = p.getUniqueId().toString();
 			boolean huuid = CustomConfig.get().contains(uuid);
 			Integer housenum = configGetter.getConfig().getInt("HouseAmount");
 			if (configGetter.getConfig().getBoolean("HomesEnabled")) {
 				if (label.equalsIgnoreCase("home")) {
 					if (args.length == 0) {
-						p.sendMessage(ChatColor.valueOf(prefixColour) + prefix + ChatColor.RED + "Invalid Arguments");
-						p.sendMessage(ChatColor.valueOf(prefixColour) + prefix + ChatColor.WHITE
-								+ "Please specifiy an action");
-						p.sendMessage(ChatColor.valueOf(prefixColour) + prefix + ChatColor.RED + "Available Actions: "
-								+ ChatColor.YELLOW + "Set, List, Go, Delete, Reload");
+						MessageUtils.send(p,"Invalid Arguments", NamedTextColor.RED);
+						MessageUtils.send(p,"Please specify an action");
+						MessageUtils.send(p, Component.text("Available Actions: ", NamedTextColor.WHITE).append(Component.text("Set, List, Go, Delete, Reload", NamedTextColor.YELLOW)));
 					}
 
 //########################################################################################################################################################################################################
@@ -59,13 +56,10 @@ public class Home implements CommandExecutor {
 														p.getLocation());
 												CustomConfig.save();
 												if (configGetter.getConfig().getBoolean("DisplayHomeSet")) {
-													p.sendMessage(ChatColor.valueOf(prefixColour) + prefix
-															+ ChatColor.valueOf(messageColour)
-															+ "A Home Has Been Created Called: " + homename);
+													MessageUtils.send(p,"A Home Has Been Created Called: " + homename);
 												}
 											} else {
-												p.sendMessage(ChatColor.valueOf(prefixColour) + prefix + ChatColor.RED
-														+ "You already have the max number of homes");
+												MessageUtils.send(p,"You already have the max number of homes", NamedTextColor.RED);
 											}
 										}
 										if (!huuid) {
@@ -73,25 +67,20 @@ public class Home implements CommandExecutor {
 											CustomConfig.get().set(p.getUniqueId() + "." + homename, p.getLocation());
 											CustomConfig.save();
 											if (configGetter.getConfig().getBoolean("DisplayHomeSet")) {
-												p.sendMessage(ChatColor.valueOf(prefixColour) + prefix
-														+ ChatColor.valueOf(messageColour)
-														+ "A Home Has Been Created Called: " + homename);
+												MessageUtils.send(p,"A Home Has Been Created Called: " + homename);
 											}
 										}
 
 									} else {
-										p.sendMessage(ChatColor.valueOf(prefixColour) + prefix + ChatColor.RED
-												+ "Please enter a valid name for your house");
+										MessageUtils.send(p,"Please enter a valid name for your house", NamedTextColor.RED);
 
 									}
 
 								} else {
-									p.sendMessage(ChatColor.valueOf(prefixColour) + prefix + ChatColor.RED
-											+ "You don't currently have permission to use this");
+									MessageUtils.send(p,"You don't have permission to use this", NamedTextColor.RED);
 								}
 							} else {
-								p.sendMessage(ChatColor.valueOf(prefixColour) + prefix + ChatColor.RED
-										+ "This command is currently disabled");
+								MessageUtils.send(p,"This command is currently disabled", NamedTextColor.RED);
 							}
 
 						}
@@ -106,16 +95,13 @@ public class Home implements CommandExecutor {
 										.getKeys(false);
 								if (p.hasPermission("player.ListHomes")) {
 
-									p.sendMessage(ChatColor.valueOf(prefixColour) + prefix
-											+ ChatColor.valueOf(messageColour) + "Homes Found: " + playerHouses);
+									MessageUtils.send(p,"Homes Found: " + playerHouses);
 
 								} else {
-									p.sendMessage(ChatColor.valueOf(prefixColour) + prefix + ChatColor.RED
-											+ "You don't have permission to use this");
+									MessageUtils.send(p,"You don't have permission to use this", NamedTextColor.RED);
 								}
 							} else {
-								p.sendMessage(ChatColor.valueOf(prefixColour) + prefix + ChatColor.RED
-										+ "You Have No Current Homes");
+								MessageUtils.send(p,"You Have No Current Homes", NamedTextColor.RED);
 							}
 						}
 
@@ -132,8 +118,7 @@ public class Home implements CommandExecutor {
 												.get(p.getUniqueId() + "." + homename);
 										if (location == null) {
 											if (configGetter.getConfig().getBoolean("NoHome")) {
-												p.sendMessage(ChatColor.valueOf(prefixColour) + prefix + ChatColor.RED
-														+ " You currently have no home location set under that name");
+												MessageUtils.send(p,"You currently have no home location set under that name", NamedTextColor.RED);
 											}
 
 											return true;
@@ -141,22 +126,19 @@ public class Home implements CommandExecutor {
 
 										p.teleport(location);
 										if (configGetter.getConfig().getBoolean("GoHome")) {
-											p.sendMessage(ChatColor.valueOf(prefixColour) + prefix + ChatColor.valueOf(messageColour) + "Successfully sent home");
+											MessageUtils.send(p,"Successfully sent home");
 										}
 
 									} else {
-										p.sendMessage(ChatColor.valueOf(prefixColour) + prefix + ChatColor.RED
-												+ "Please enter the name of the home");
+										MessageUtils.send(p,"Please enter the name of the home", NamedTextColor.RED);
 									}
 									return true;
 								} else {
-									p.sendMessage(ChatColor.valueOf(prefixColour) + prefix + ChatColor.RED
-											+ "You don't have permission to use this");
+									MessageUtils.send(p,"You don't have permission to use this", NamedTextColor.RED);
 								}
 
 							} else {
-								p.sendMessage(ChatColor.valueOf(prefixColour) + prefix + ChatColor.RED
-										+ "This command is currently disabled");
+								MessageUtils.send(p,"This command is currently disabled", NamedTextColor.RED);
 							}
 						}
 
@@ -173,8 +155,7 @@ public class Home implements CommandExecutor {
 												.get(p.getUniqueId() + "." + homename);
 										if (location == null) {
 											if (configGetter.getConfig().getBoolean("NoHome")) {
-												p.sendMessage(ChatColor.valueOf(prefixColour) + prefix + ChatColor.RED
-														+ " No home of that name found");
+												MessageUtils.send(p,"No home of that name found", NamedTextColor.RED);
 											}
 
 											return true;
@@ -183,23 +164,19 @@ public class Home implements CommandExecutor {
 										CustomConfig.get().set(uuid + "." + homename, null);
 										CustomConfig.save();
 										if (configGetter.getConfig().getBoolean("DelHome")) {
-											p.sendMessage(ChatColor.valueOf(prefixColour) + prefix
-													+ ChatColor.valueOf(messageColour) + "Home successfully removed");
+											MessageUtils.send(p,"Home successfully removed");
 										}
 
 									} else {
-										p.sendMessage(ChatColor.valueOf(prefixColour) + prefix + ChatColor.RED
-												+ "Please enter the name of the home");
+										MessageUtils.send(p,"Please enter the name of the home", NamedTextColor.RED);
 									}
 									return true;
 								} else {
-									p.sendMessage(ChatColor.valueOf(prefixColour) + prefix + ChatColor.RED
-											+ "You don't have permission to use this");
+									MessageUtils.send(p,"You don't have permission to use this", NamedTextColor.RED);
 								}
 
 							} else {
-								p.sendMessage(ChatColor.valueOf(prefixColour) + prefix + ChatColor.RED
-										+ "This command is currently disabled");
+								MessageUtils.send(p,"This command is currently disabled", NamedTextColor.RED);
 							}
 						}
 
@@ -211,26 +188,21 @@ public class Home implements CommandExecutor {
 							if (configGetter.getConfig().getBoolean("CFGReloadEnabled")) {
 								if (p.hasPermission("player.ConfigReload")) {
 									CustomConfig.reload();
-									p.sendMessage(ChatColor.valueOf(prefixColour) + prefix
-											+ ChatColor.valueOf(messageColour) + "Home Config reloaded");
+									MessageUtils.send(p,"Home Config reloaded");
 								} else {
-									p.sendMessage(ChatColor.valueOf(prefixColour) + prefix + ChatColor.RED
-											+ "You don't have permission to use this");
+									MessageUtils.send(p,"You don't have permission to use this", NamedTextColor.RED);
 								}
 
 							} else {
-								p.sendMessage(ChatColor.valueOf(prefixColour) + prefix + ChatColor.RED
-										+ "This command is currently disabled");
+								MessageUtils.send(p,"This command is currently disabled", NamedTextColor.RED);
 							}
 						}
 					}
 				} else {
-					p.sendMessage(ChatColor.valueOf(prefixColour) + prefix + ChatColor.RED
-							+ "This should never appear! Please contact BigWhomas on Spigot ASAP!");
+					MessageUtils.send(p,"This should never appear! Please raise a ticket on the GitHub ASAP!", NamedTextColor.DARK_RED);
 				}
 			} else {
-				p.sendMessage(
-						ChatColor.valueOf(prefixColour) + prefix + ChatColor.RED + "Homes are currently disabled");
+				MessageUtils.send(p,"Home commands are currently disabled", NamedTextColor.RED);
 			}
 
 		}

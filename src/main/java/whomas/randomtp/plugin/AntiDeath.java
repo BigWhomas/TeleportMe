@@ -3,7 +3,7 @@ package whomas.randomtp.plugin;
 import java.util.HashMap;
 import java.util.UUID;
 
-import org.bukkit.ChatColor;
+import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -27,9 +27,6 @@ public class AntiDeath implements Listener {
 	@EventHandler
 	public void onTPME(PlayerCommandPreprocessEvent event) {
 		Player player = event.getPlayer();
-		configGetter.getConfig().getString("PrefixColour");
-		configGetter.getConfig().getString("Prefix");
-		configGetter.getConfig().getString("MessageColour");
 		if(event.getMessage().equalsIgnoreCase("/tpme random")) {
 			if(configGetter.getConfig().getBoolean("TpmeEnabled")) {
 				if (player.hasPermission("player.TPME")) {
@@ -54,13 +51,10 @@ public class AntiDeath implements Listener {
 	@EventHandler
 	public void onRespawn(PlayerRespawnEvent event) {
 		Player player = event.getPlayer();
-		String prefixColour = configGetter.getConfig().getString("PrefixColour", "WHITE");
-		String prefix = configGetter.getConfig().getString("Prefix");
-		String messageColour = configGetter.getConfig().getString("MessageColour", "GREEN");
 		if(configGetter.getConfig().getBoolean("TpdeathEnabled")) {
 			if (player.hasPermission("player.TpDeath")) {
 				if(configGetter.getConfig().getBoolean("AnnounceDeathloc")) {
-					player.sendMessage(ChatColor.valueOf(prefixColour)+prefix+ChatColor.valueOf(messageColour)+"Your death location has been saved, do /tpme death to return to it.");
+					MessageUtils.send(player,"Your death location has been saved, do /tpme death to return to it.");
 					}
 				}
 		
@@ -79,29 +73,23 @@ public class AntiDeath implements Listener {
 	@EventHandler
 	public void onJoin(PlayerJoinEvent event) {
 		Player player = event.getPlayer();
-		String prefixColour = configGetter.getConfig().getString("PrefixColour", "WHITE");
-		String prefix = configGetter.getConfig().getString("Prefix");
-		String messageColour = configGetter.getConfig().getString("MessageColour", "GREEN");
 		if (!configGetter.getConfig().isSet("Version")) {
 			if (player.hasPermission("player.UpdateWarning")) {
 				if (configGetter.getConfig().getBoolean("ConfigUpdate")) {
-					player.sendMessage(ChatColor.valueOf(prefixColour) + prefix + ChatColor.RED
-							+ "Please delete the main config and restart as you may be using an older version which may cause errors");
+					MessageUtils.send(player,"Please delete the main config and restart as your config can not be verified", NamedTextColor.DARK_RED);
 				}
 			}
 		} else {
 			if (configGetter.getConfig().getInt("Version") < 201) {
 				if (player.hasPermission("player.UpdateWarning")) {
 					if (configGetter.getConfig().getBoolean("ConfigUpdate")) {
-						player.sendMessage(ChatColor.valueOf(prefixColour) + prefix + ChatColor.DARK_RED
-								+ "Please delete the main config and restart as you may be using an older version which may cause errors");
+						MessageUtils.send(player,"Please delete the main config and restart as you may be using an older version which could cause errors", NamedTextColor.DARK_RED);
 					}
 				}
 			} else {
 				if (player.hasPermission("player.UpdateWarning")) {
 					if (configGetter.getConfig().getBoolean("ConfigUpdate")) {
-						player.sendMessage(ChatColor.valueOf(prefixColour) + prefix + ChatColor.valueOf(messageColour)
-								+ "TeleportMe & it's config are up to date, to disable this message set ConfigUpdate to false in the config");
+						MessageUtils.send(player,"TeleportMe & its config are up to date, to disable this message set ConfigUpdate to false in the config");
 					}
 				}
 			}

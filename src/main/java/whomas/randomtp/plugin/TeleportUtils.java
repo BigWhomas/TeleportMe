@@ -20,9 +20,9 @@ public class TeleportUtils {
 
 	static TeleportMe configGetter;
 
-	private static Random random = new Random();
+	private static final Random random = new Random();
 
-	public TeleportUtils(TeleportMe plugin) {
+	public static void init(TeleportMe plugin) {
 
 		configGetter = plugin;
 
@@ -32,7 +32,7 @@ public class TeleportUtils {
 
 	public static HashSet<Material> bad_blocks = new HashSet<>();
 
-	{
+	static {
 
 		bad_blocks.add(Material.LAVA);
 

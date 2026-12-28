@@ -1,19 +1,15 @@
 package whomas.randomtp.plugin;
 
-import java.io.File;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.permissions.Permission;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
-
-import net.md_5.bungee.api.ChatColor;
-import whomas.randomtp.commands.Home;
-import whomas.randomtp.commands.HomeTabComplete;
-import whomas.randomtp.commands.Tpme;
-import whomas.randomtp.commands.TpmeTabComplete;
-import whomas.randomtp.commands.Warp;
-import whomas.randomtp.commands.WarpTabComplete;
+import whomas.randomtp.commands.*;
 import whomas.randomtp.configs.CustomConfig;
 import whomas.randomtp.configs.WarpConfig;
+
+import java.io.File;
 
 public class TeleportMe extends JavaPlugin {
 	
@@ -61,7 +57,8 @@ public class TeleportMe extends JavaPlugin {
 		pm.addPermission(PlayerPerm17);
 		//Creates an instance of the main class within each class
 		new AntiDeath(this);
-		new TeleportUtils(this);
+		TeleportUtils.init(this);
+		MessageUtils.init(this);
 		getCommand("tpme").setExecutor(new Tpme(this));
 		getCommand("home").setExecutor(new Home(this));
 		getCommand("warp").setExecutor(new Warp(this));
@@ -86,32 +83,28 @@ public class TeleportMe extends JavaPlugin {
 		//Sends Messages To Console
 
 
-
-
-        
-        
-		 getServer().getConsoleSender().sendMessage(ChatColor.RED+" TTTTTTTTTTTTTTTTTTTTTTTPPPPPPPPPPPPPPPPP   MMMMMMMM               MMMMMMMMEEEEEEEEEEEEEEEEEEEEEE ");
-		 getServer().getConsoleSender().sendMessage(ChatColor.RED+" T:::::::::::::::::::::TP::::::::::::::::P  M:::::::M             M:::::::ME::::::::::::::::::::E ");
-		 getServer().getConsoleSender().sendMessage(ChatColor.RED+" T:::::::::::::::::::::TP::::::PPPPPP:::::P M::::::::M           M::::::::ME::::::::::::::::::::E ");
-		 getServer().getConsoleSender().sendMessage(ChatColor.RED+" T:::::TT:::::::TT:::::TPP:::::P     P:::::PM:::::::::M         M:::::::::MEE::::::EEEEEEEEE::::E ");
-		 getServer().getConsoleSender().sendMessage(ChatColor.RED+" TTTTTT  T:::::T  TTTTTT  P::::P     P:::::PM::::::::::M       M::::::::::M  E:::::E       EEEEEE ");
-	     getServer().getConsoleSender().sendMessage(ChatColor.RED+"         T:::::T          P::::P     P:::::PM:::::::::::M     M:::::::::::M  E:::::E              ");            
-		 getServer().getConsoleSender().sendMessage(ChatColor.RED+"         T:::::T          P::::PPPPPP:::::P M:::::::M::::M   M::::M:::::::M  E::::::EEEEEEEEEE    "); 
-		 getServer().getConsoleSender().sendMessage(ChatColor.RED+"         T:::::T          P:::::::::::::PP  M::::::M M::::M M::::M M::::::M  E:::::::::::::::E    ");   
-         getServer().getConsoleSender().sendMessage(ChatColor.RED+"         T:::::T          P::::PPPPPPPPP    M::::::M  M::::M::::M  M::::::M  E:::::::::::::::E    ");   
-		 getServer().getConsoleSender().sendMessage(ChatColor.RED+"         T:::::T          P::::P            M::::::M   M:::::::M   M::::::M  E::::::EEEEEEEEEE    ");   
-	     getServer().getConsoleSender().sendMessage(ChatColor.RED+"         T:::::T          P::::P            M::::::M    M:::::M    M::::::M  E:::::E              ");             
-		 getServer().getConsoleSender().sendMessage(ChatColor.RED+"         T:::::T          P::::P            M::::::M     MMMMM     M::::::M  E:::::E       EEEEEE ");
-		 getServer().getConsoleSender().sendMessage(ChatColor.RED+"       TT:::::::TT      PP::::::PP          M::::::M               M::::::MEE::::::EEEEEEEE:::::E ");
-	     getServer().getConsoleSender().sendMessage(ChatColor.RED+"       T:::::::::T      P::::::::P          M::::::M               M::::::ME::::::::::::::::::::E ");
-		 getServer().getConsoleSender().sendMessage(ChatColor.RED+"       T:::::::::T      P::::::::P          M::::::M               M::::::ME::::::::::::::::::::E ");
-		 getServer().getConsoleSender().sendMessage(ChatColor.RED+"       TTTTTTTTTTT      PPPPPPPPPP          MMMMMMMM               MMMMMMMMEEEEEEEEEEEEEEEEEEEEEE ");
-		 getServer().getConsoleSender().sendMessage(ChatColor.GREEN+"MADE BY BIGWHOMAS ON YOUTUBE, TWITCH & TWITTER");                                                                                       
+		getServer().getConsoleSender().sendMessage(Component.text("TTTTTTTTTTTTTTTTTTTTTTTPPPPPPPPPPPPPPPPP   MMMMMMMM               MMMMMMMMEEEEEEEEEEEEEEEEEEEEEE ", NamedTextColor.GOLD));
+		getServer().getConsoleSender().sendMessage(Component.text(" T:::::::::::::::::::::TP::::::::::::::::P  M:::::::M             M:::::::ME::::::::::::::::::::E ", NamedTextColor.GOLD));
+		 getServer().getConsoleSender().sendMessage(Component.text(" T:::::::::::::::::::::TP::::::PPPPPP:::::P M::::::::M           M::::::::ME::::::::::::::::::::E ", NamedTextColor.GOLD));
+		 getServer().getConsoleSender().sendMessage(Component.text(" T:::::TT:::::::TT:::::TPP:::::P     P:::::PM:::::::::M         M:::::::::MEE::::::EEEEEEEEE::::E ", NamedTextColor.GOLD));
+		 getServer().getConsoleSender().sendMessage(Component.text(" TTTTTT  T:::::T  TTTTTT  P::::P     P:::::PM::::::::::M       M::::::::::M  E:::::E       EEEEEE ", NamedTextColor.GOLD));
+	     getServer().getConsoleSender().sendMessage(Component.text("         T:::::T          P::::P     P:::::PM:::::::::::M     M:::::::::::M  E:::::E              ", NamedTextColor.GOLD));
+		 getServer().getConsoleSender().sendMessage(Component.text("         T:::::T          P::::PPPPPP:::::P M:::::::M::::M   M::::M:::::::M  E::::::EEEEEEEEEE    ", NamedTextColor.GOLD));
+		 getServer().getConsoleSender().sendMessage(Component.text("         T:::::T          P:::::::::::::PP  M::::::M M::::M M::::M M::::::M  E:::::::::::::::E    ", NamedTextColor.GOLD));
+         getServer().getConsoleSender().sendMessage(Component.text("         T:::::T          P::::PPPPPPPPP    M::::::M  M::::M::::M  M::::::M  E:::::::::::::::E    ", NamedTextColor.GOLD));
+		 getServer().getConsoleSender().sendMessage(Component.text("         T:::::T          P::::P            M::::::M   M:::::::M   M::::::M  E::::::EEEEEEEEEE    ", NamedTextColor.GOLD));
+	     getServer().getConsoleSender().sendMessage(Component.text("         T:::::T          P::::P            M::::::M    M:::::M    M::::::M  E:::::E              ", NamedTextColor.GOLD));
+		 getServer().getConsoleSender().sendMessage(Component.text("         T:::::T          P::::P            M::::::M     MMMMM     M::::::M  E:::::E       EEEEEE ", NamedTextColor.GOLD));
+		 getServer().getConsoleSender().sendMessage(Component.text("       TT:::::::TT      PP::::::PP          M::::::M               M::::::MEE::::::EEEEEEEE:::::E ", NamedTextColor.GOLD));
+	     getServer().getConsoleSender().sendMessage(Component.text("       T:::::::::T      P::::::::P          M::::::M               M::::::ME::::::::::::::::::::E ", NamedTextColor.GOLD));
+		 getServer().getConsoleSender().sendMessage(Component.text("       T:::::::::T      P::::::::P          M::::::M               M::::::ME::::::::::::::::::::E ", NamedTextColor.GOLD));
+		 getServer().getConsoleSender().sendMessage(Component.text("       TTTTTTTTTTT      PPPPPPPPPP          MMMMMMMM               MMMMMMMMEEEEEEEEEEEEEEEEEEEEEE ", NamedTextColor.GOLD));
+		 getServer().getConsoleSender().sendMessage(Component.text("MADE BY BIGWHOMAS ON YOUTUBE", NamedTextColor.GOLD));
                                                                                                 		
 
 		 getLogger().info("> Please Check The Config File To Alter Settings,");
 		 getLogger().info("> When Changing Settings Read The Config Carefully,");
-		 getLogger().info("> Please Report Any Bugs or Errors Found To The Spigot Disscusion Page,");
+		 getLogger().info("> Please Report Any Bugs or Errors Found To The GitHub Issues Page,");
 		 getLogger().info("> Thank You For Downloading My Plugin, Enjoy!");
 		 getLogger().info("> Special Thanks To FireBlade For MCSS As It Made Development Much Easier ;).");
 	}
@@ -119,8 +112,8 @@ public class TeleportMe extends JavaPlugin {
 	
 	@Override
 	public void onDisable() {
-		getServer().getConsoleSender().sendMessage(ChatColor.GREEN+"TeleportMe Shutting Down");
-		getServer().getConsoleSender().sendMessage(ChatColor.GREEN+"MADE BY BIGWHOMAS ON YOUTUBE, TWITCH & TWITTER");
+		getServer().getConsoleSender().sendMessage(Component.text("TeleportMe Shutting Down", NamedTextColor.RED));
+		getServer().getConsoleSender().sendMessage(Component.text("MADE BY BIGWHOMAS ON YOUTUBE", NamedTextColor.GOLD));
 	}
 	
 

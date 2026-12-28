@@ -8,7 +8,7 @@
 #                    |_|                                                      
 #
 
-Version: 202
+Version: 210
 
 ######################
 ####Customization##### 
@@ -23,11 +23,11 @@ Prefix: "[TPME] "
 
 # Changes colour of plugins prefix
 
-PrefixColour: "WHITE"
+PrefixColour: "GOLD"
 
 # Changes colour of chat message
 
-MessageColour: "GREEN"
+MessageColour: "WHITE"
 
 # Sets Delay For Random Teleport In Ticks (0 = No Delay, 200 = 10 Seconds)
 
