@@ -17,7 +17,7 @@ public class TpmeTabComplete implements TabCompleter {
 			Collections.addAll(parameters, tabcomplete);
 		return parameters;
 		}
-		return null;
+		return Collections.emptyList();
 	}
 		
 }

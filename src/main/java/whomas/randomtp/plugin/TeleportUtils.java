@@ -1,5 +1,6 @@
 package whomas.randomtp.plugin;
 
+import net.kyori.adventure.text.BlockNBTComponent;
 import org.bukkit.Location;
 
 import org.bukkit.Material;
@@ -12,13 +13,16 @@ import java.util.HashSet;
 
 import java.util.Objects;
 import java.util.Random;
+import java.util.function.Consumer;
 import java.util.stream.IntStream;
 
 public class TeleportUtils {
 
 	static TeleportMe configGetter;
 
-	public TeleportUtils(TeleportMe plugin) {
+	private static final Random random = new Random();
+
+	public static void init(TeleportMe plugin) {
 
 		configGetter = plugin;
 
@@ -28,7 +32,7 @@ public class TeleportUtils {
 
 	public static HashSet<Material> bad_blocks = new HashSet<>();
 
-	{
+	static {
 
 		bad_blocks.add(Material.LAVA);
 
@@ -54,26 +58,28 @@ public class TeleportUtils {
 
 		var world = player.getWorld().getEnvironment();
 
-		Random random = new Random();
-
 		int x = 0;
 
 		int z = 0;
 
-		int y = 0;
+		int worlddist = Math.abs(configGetter.getConfig().getInt("WorldDistance", 25000));
+
+		int helldist = Math.abs(configGetter.getConfig().getInt("NetherDistance", 5000));
+
+		int enddist = Math.max(1,Math.abs(configGetter.getConfig().getInt("EndDistance", 5000)));
 
 		if(world.equals(World.Environment.NORMAL)) {
 			if (configGetter.getConfig().getBoolean("CustomDistance")) { // If they want to limit the distance
 
-				x = random.nextInt(configGetter.getConfig().getInt("WorldDistance", 10000));
+				x = random.nextInt(-worlddist, worlddist + 1);
 
-				z = random.nextInt(configGetter.getConfig().getInt("WorldDistance", 10000));
+				z = random.nextInt(-worlddist, worlddist + 1);
 
 			} else if (!configGetter.getConfig().getBoolean("CustomDistance")) { // If they dont
 
-				x = random.nextInt(25000); // 25000 is default
+				x = random.nextInt(-25000,25000); // 25000 is default
 
-				z = random.nextInt(25000);
+				z = random.nextInt(-25000,25000);
 
 			}
 		}
@@ -81,33 +87,27 @@ public class TeleportUtils {
 		if(world.equals(World.Environment.NETHER)) {
 			if (configGetter.getConfig().getBoolean("CustomDistance")) { // If they want to limit the distance
 
-				x = random.nextInt(configGetter.getConfig().getInt("NetherDistance", 5000));
+				x = random.nextInt(-helldist, helldist + 1);
 
-				z = random.nextInt(configGetter.getConfig().getInt("NetherDistance", 5000));
+				z = random.nextInt(-helldist, helldist + 1);
 
 			} else if (!configGetter.getConfig().getBoolean("CustomDistance")) {
 
-				x = random.nextInt(1000);
+				x = random.nextInt(-5000,5000);
 
-				z = random.nextInt(1000);
+				z = random.nextInt(-5000,5000);
 
 			}
 
-			for (int checkY = 32; checkY < 121; checkY++) {
-				Location randomLocation = new Location(player.getWorld(), x + 0.5, checkY, z + 0.5);
-				if (isLocationSafe(randomLocation)) {
-					return randomLocation;
-				}
-			}
-			return null;
 		}
 
 		if(world.equals(World.Environment.THE_END)) {
 			if (configGetter.getConfig().getBoolean("CustomDistance")) { // If they want to limit the distance
 
-				x = random.nextInt(configGetter.getConfig().getInt("EndDistance", 5000));
+				x = random.nextInt(enddist);
 
-				z = random.nextInt(configGetter.getConfig().getInt("EndDistance", 5000));
+				z = random.nextInt(enddist);
+
 
 			} else if (!configGetter.getConfig().getBoolean("CustomDistance")) {
 
@@ -116,32 +116,81 @@ public class TeleportUtils {
 				z = random.nextInt(2001, 4005);
 
 			}
+			if (random.nextBoolean()) {
+				x = -x;
+			}
+			if (random.nextBoolean()) {
+				z = -z;
+			}
+
 
 		}
 
-
-		Location randomLocation = new Location(player.getWorld(), x + 0.5, y, z + 0.5);
-
-		if (world.equals(World.Environment.NORMAL) || (world.equals(World.Environment.THE_END))) {
-			y = Objects.requireNonNull(randomLocation.getWorld()).getHighestBlockYAt(randomLocation);
-		}
-
-		randomLocation.setY(y+1);
+		Location randomLocation = new Location(player.getWorld(), x + 0.5, 0, z + 0.5);
 
 		return randomLocation;
 
 	}
 
-	public static Location findSafeLocation(Player player) {
+	private static Location stitchLocation(Player player, Location randomLocation) {
 
-		for (int retry = 0; retry < 10; retry++) {
-				Location randomLocation = generateLocation(player);
-					if (randomLocation != null && isLocationSafe(randomLocation)) {
-						return randomLocation;
-					}
+		var world = player.getWorld().getEnvironment();
+		int y = 0;
+		int x = randomLocation.blockX();
+		int z = randomLocation.blockZ();
+
+		if (world.equals(World.Environment.NORMAL) && !configGetter.getConfig().getBoolean("DeepRTP")|| (world.equals(World.Environment.THE_END))) {
+			y = Objects.requireNonNull(randomLocation.getWorld()).getHighestBlockYAt(randomLocation);
+		}
+		if (world.equals(World.Environment.NORMAL) && configGetter.getConfig().getBoolean("DeepRTP")) {
+			int surfaceY = player.getWorld().getHighestBlockYAt(randomLocation);
+			return checkVerticalSlice(player, x, z, random.nextInt(-58, Math.max(-57,surfaceY+2)), player.getWorld().getMaxHeight());
+		}
+		if (world.equals(World.Environment.NETHER)) {
+			return checkVerticalSlice(player, x, z, 32, 121);
+		}
+
+		randomLocation.setY(y+1);
+
+		return randomLocation;
+	}
+
+	private static Location checkVerticalSlice(Player player, int x, int z, int minY, int maxY) {
+
+		for (int checkY = minY; checkY < maxY; checkY++) {
+			Location randomLocation = new Location(player.getWorld(), x + 0.5, checkY, z + 0.5);
+			if (isLocationSafe(randomLocation)) {
+				return randomLocation;
 			}
-		return null;
+		}
 
+        return null;
+    }
+
+	public static void findSafeLocation(Player player, Consumer<Location> callback) {
+
+		tryFindLocation(player, 10, callback);
+
+	}
+
+	public static void tryFindLocation(Player player, int attemptsLeft, Consumer<Location> callback) {
+		if (attemptsLeft <= 0) {
+			callback.accept(null);
+			return;
+		}
+		Location xzlocation = generateLocation(player);
+		player.getWorld().getChunkAtAsync(xzlocation, chunk -> {
+			Location finalLocation = stitchLocation(player, xzlocation);
+			if (finalLocation != null && isLocationSafe(finalLocation)) {
+				callback.accept(finalLocation);
+				return;
+			}
+			else  {
+				tryFindLocation(player, attemptsLeft - 1, callback);
+				return;
+			}
+
+		} );
 	}
 
 	public static boolean isLocationSafe(Location location) {

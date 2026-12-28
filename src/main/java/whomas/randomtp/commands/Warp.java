@@ -1,17 +1,18 @@
 package whomas.randomtp.commands;
 
-import java.util.Objects;
-import java.util.Set;
-
-import org.bukkit.ChatColor;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Location;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
-
 import whomas.randomtp.configs.WarpConfig;
+import whomas.randomtp.plugin.MessageUtils;
 import whomas.randomtp.plugin.TeleportMe;
+
+import java.util.Objects;
+import java.util.Set;
 
 public class Warp implements CommandExecutor {
 	TeleportMe configGetter;
@@ -25,17 +26,12 @@ public class Warp implements CommandExecutor {
 			return true;
 		{
 			Player p = (Player) sender;
-			String prefixColour = configGetter.getConfig().getString("PrefixColour", "WHITE");
-			String prefix = configGetter.getConfig().getString("Prefix");
-			String messageColour = configGetter.getConfig().getString("MessageColour", "GREEN");
 			if (configGetter.getConfig().getBoolean("WarpsEnabled")) {
 				if (label.equalsIgnoreCase("warp")) {
 					if (args.length == 0) {
-						p.sendMessage(ChatColor.valueOf(prefixColour) + prefix + ChatColor.RED + "Invalid Arguments");
-						p.sendMessage(
-								ChatColor.valueOf(prefixColour) + prefix + ChatColor.WHITE + "Please specifiy an action");
-						p.sendMessage(ChatColor.valueOf(prefixColour) + prefix + ChatColor.RED
-								+ "Available Actions: "+ChatColor.YELLOW+"Set, List, Go, Delete, Reload");
+						MessageUtils.send(p,"Invalid Arguments", NamedTextColor.RED);
+						MessageUtils.send(p,"Please specify an action");
+						MessageUtils.send(p, Component.text("Available Actions: ", NamedTextColor.WHITE).append(Component.text("Set, List, Go, Delete, Reload", NamedTextColor.YELLOW)));
 					}
 
 //########################################################################################################################################################################################################
@@ -51,23 +47,18 @@ public class Warp implements CommandExecutor {
 										WarpConfig.get().set("Warps" + "." + warpname, p.getLocation());
 										WarpConfig.save();
 										if (configGetter.getConfig().getBoolean("DisplayWarpSet")) {
-											p.sendMessage(ChatColor.valueOf(prefixColour) + prefix
-													+ ChatColor.valueOf(messageColour)
-													+ "A Warp Has Been Created Called: " + warpname);
+											MessageUtils.send(p,"A Warp Has Been Created Called: " + warpname);
 										}
 
 									} else {
-										p.sendMessage(ChatColor.valueOf(prefixColour) + prefix + ChatColor.RED
-												+ "Please enter a name for the warp");
+										MessageUtils.send(p,"Please enter a name for the warp", NamedTextColor.RED);
 									}
 								} else {
-									p.sendMessage(ChatColor.valueOf(prefixColour) + prefix + ChatColor.RED
-											+ "You don't have permission to use this");
+									MessageUtils.send(p,"You don't have permission to use this", NamedTextColor.RED);
 								}
 
 							} else {
-								p.sendMessage(ChatColor.valueOf(prefixColour) + prefix + ChatColor.RED
-										+ "This command is currently disabled");
+								MessageUtils.send(p,"This command is currently disabled", NamedTextColor.RED);
 							}
 						}
 
@@ -81,17 +72,14 @@ public class Warp implements CommandExecutor {
 									Set<String> playerHouses = Objects.requireNonNull(WarpConfig.get().getConfigurationSection("Warps"))
 											.getKeys(false);
 
-									p.sendMessage(ChatColor.valueOf(prefixColour) + prefix
-											+ ChatColor.valueOf(messageColour) + "Warps Found: " + playerHouses);
+									MessageUtils.send(p,"Warps Found: " + playerHouses);
 								} else {
-									p.sendMessage(ChatColor.valueOf(prefixColour) + prefix + ChatColor.RED
-											+ "You don't have permission to use this");
+									MessageUtils.send(p,"You don't have permission to use this", NamedTextColor.RED);
 								}
 							}
 
 							else {
-								p.sendMessage(ChatColor.valueOf(prefixColour) + prefix + ChatColor.RED
-										+ "No Warps Were Found");
+								MessageUtils.send(p,"No Warps Were Found", NamedTextColor.RED);
 							}
 						}
 
@@ -107,8 +95,7 @@ public class Warp implements CommandExecutor {
 										Location location = (Location) WarpConfig.get().get("Warps" + "." + warpname);
 										if (location == null) {
 											if (configGetter.getConfig().getBoolean("NoWarp")) {
-												p.sendMessage(ChatColor.valueOf(prefixColour) + prefix + ChatColor.RED
-														+ " You currently have no warp location set");
+												MessageUtils.send(p,"This warp does not exist", NamedTextColor.RED);
 											}
 
 											return true;
@@ -116,24 +103,19 @@ public class Warp implements CommandExecutor {
 
 										p.teleport(location);
 										if (configGetter.getConfig().getBoolean("GoWarp")) {
-											p.sendMessage(ChatColor.valueOf(prefixColour) + prefix
-													+ ChatColor.valueOf(messageColour) + "Successfully sent to: "
-													+ warpname);
+											MessageUtils.send(p,"Successfully sent to: " + warpname);
 										}
 
 									} else {
-										p.sendMessage(ChatColor.valueOf(prefixColour) + prefix + ChatColor.RED
-												+ "Please enter the name of the warp");
+										MessageUtils.send(p,"Please enter the name of the warp", NamedTextColor.RED);
 									}
 									return true;
 								} else {
-									p.sendMessage(ChatColor.valueOf(prefixColour) + prefix + ChatColor.RED
-											+ "You don't have permission to use this");
+									MessageUtils.send(p,"You don't have permission to use this", NamedTextColor.RED);
 								}
 
 							} else {
-								p.sendMessage(ChatColor.valueOf(prefixColour) + prefix + ChatColor.RED
-										+ "This command is currently disabled");
+								MessageUtils.send(p,"This command is currently disabled", NamedTextColor.RED);
 							}
 						}
 
@@ -149,8 +131,7 @@ public class Warp implements CommandExecutor {
 										Location location = (Location) WarpConfig.get().get("Warps" + "." + warpname);
 										if (location == null) {
 											if (configGetter.getConfig().getBoolean("NoWarp")) {
-												p.sendMessage(ChatColor.valueOf(prefixColour) + prefix + ChatColor.RED
-														+ " No warp of that name found");
+												MessageUtils.send(p,"No warp of that name found", NamedTextColor.RED);
 											}
 
 											return true;
@@ -159,23 +140,19 @@ public class Warp implements CommandExecutor {
 										WarpConfig.get().set("Warps" + "." + warpname, null);
 										WarpConfig.save();
 										if (configGetter.getConfig().getBoolean("DelWarp")) {
-											p.sendMessage(ChatColor.valueOf(prefixColour) + prefix
-													+ ChatColor.valueOf(messageColour) + "Warp successfully removed");
+											MessageUtils.send(p,"Warp successfully removed");
 										}
 
 									} else {
-										p.sendMessage(ChatColor.valueOf(prefixColour) + prefix + ChatColor.RED
-												+ "Please enter the name of the warp");
+										MessageUtils.send(p,"Please enter the name of the warp", NamedTextColor.RED);
 									}
 									return true;
 								} else {
-									p.sendMessage(ChatColor.valueOf(prefixColour) + prefix + ChatColor.RED
-											+ "You don't have permission to use this");
+									MessageUtils.send(p,"You don't have permission to use this", NamedTextColor.RED);
 								}
 
 							} else {
-								p.sendMessage(ChatColor.valueOf(prefixColour) + prefix + ChatColor.RED
-										+ "This command is currently disabled");
+								MessageUtils.send(p,"This command is currently disabled", NamedTextColor.RED);
 							}
 						}
 
@@ -187,28 +164,23 @@ public class Warp implements CommandExecutor {
 							if (configGetter.getConfig().getBoolean("CFGReloadEnabled")) {
 								if (p.hasPermission("player.ConfigReload")) {
 									WarpConfig.reload();
-									p.sendMessage(ChatColor.valueOf(prefixColour) + prefix
-											+ ChatColor.valueOf(messageColour) + "Warp Config reloaded");
+									MessageUtils.send(p,"Warp Config reloaded");
 								} else {
-									p.sendMessage(ChatColor.valueOf(prefixColour) + prefix + ChatColor.RED
-											+ "You don't have permission to use this");
+									MessageUtils.send(p,"You don't have permission to use this", NamedTextColor.RED);
 								}
 
 							} else {
-								p.sendMessage(ChatColor.valueOf(prefixColour) + prefix + ChatColor.RED
-										+ "This command is currently disabled");
+								MessageUtils.send(p,"This command is currently disabled", NamedTextColor.RED);
 							}
 						} 
 
 					}
 
 				} else {
-					p.sendMessage(ChatColor.valueOf(prefixColour) + prefix + ChatColor.RED
-							+ "This should never appear! Please contact BigWhomas on Spigot ASAP!");
+					MessageUtils.send(p,"This should never appear! Please raise a ticket on the GitHub ASAP!", NamedTextColor.DARK_RED);
 				}
 			} else {
-				p.sendMessage(
-						ChatColor.valueOf(prefixColour) + prefix + ChatColor.RED + "Warps are currently disabled");
+				MessageUtils.send(p,"Warp commands are currently disabled", NamedTextColor.RED);
 			}
 
 		}

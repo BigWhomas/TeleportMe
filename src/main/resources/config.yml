@@ -8,7 +8,7 @@
 #                    |_|                                                      
 #
 
-Version: 201
+Version: 210
 
 ######################
 ####Customization##### 
@@ -23,19 +23,27 @@ Prefix: "[TPME] "
 
 # Changes colour of plugins prefix
 
-PrefixColour: "WHITE"
+PrefixColour: "GOLD"
 
 # Changes colour of chat message
 
-MessageColour: "GREEN"
+MessageColour: "WHITE"
 
 # Sets Delay For Random Teleport In Ticks (0 = No Delay, 200 = 10 Seconds)
 
 DelayTime: 200
 
+# Sets Duration For Fire Resistance After Nether RTP
+
+FireResDuration: 200
+
 # Enables The Use Of A Custom Radius
 
 CustomDistance: true
+
+# Allows RTP To Place The Player in Caves / Locations Other Than Just The Surface
+
+DeepRTP: false
 
 # Set Maximum Teleport Radius For Random Teleport In Each World
 
