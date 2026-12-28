@@ -31,9 +31,6 @@ public class AntiDeath implements Listener {
 			if(configGetter.getConfig().getBoolean("TpmeEnabled")) {
 				if (player.hasPermission("player.TPME")) {
 					back.remove(player.getUniqueId());
-					if (event.getPlayer().getVelocity().getY() < 0) {
-						back.put(player.getUniqueId(), player.getLocation());
-					}
 				}
 			}
 		}

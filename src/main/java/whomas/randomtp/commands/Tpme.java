@@ -55,6 +55,7 @@ public class Tpme implements CommandExecutor {
 										MessageUtils.send(p,"Generating safe location");
 										Location oldloc = p.getLocation();
 										TeleportUtils.findSafeLocation(p, randomLocation -> {
+											if (!p.isOnline()) return;
 											if (randomLocation == null) {
 											MessageUtils.send(p, "Unable to locate a safe RTP, please try again.", NamedTextColor.RED);
 											return;
@@ -66,6 +67,7 @@ public class Tpme implements CommandExecutor {
 											MessageUtils.send(p,"Please Wait " + WaitTime + " Seconds");
 											new BukkitRunnable() {
 												public void run() {
+													if (!p.isOnline()) return;
 													p.teleport(randomLocation);
 													if (pworld.equalsIgnoreCase(nether)) {
 														p.addPotionEffect(new PotionEffect(FIRE_RESISTANCE, FireRes,0));
