@@ -7,14 +7,14 @@ description: A random teleportation plugin.
 softdepend: [Multiverse-Core]
 commands:
    tpme:
-      description: Allows the player to randomly teleport
-      usage: /<command>
+      description: Allows the player to the teleport commands, e.g, random teleporting
+      usage: /<command> [random|temp|gotemp|back|death|coords|reload]
    home:
-      description: test
-      usage: /<command>
+      description: Allows player to set homes
+      usage: /<command> [set|list|go|delete|reload]
    warp:
       description: Allows player to warp to public warps
-      usage: /<command>
+      usage: /<command> [set|list|go|delete|reload]
 
 
 
