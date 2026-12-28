@@ -80,7 +80,7 @@ public class AntiDeath implements Listener {
 				}
 			}
 		} else {
-			if (configGetter.getConfig().getInt("Version") < 201) {
+			if (configGetter.getConfig().getInt("Version") < 210) {
 				if (player.hasPermission("player.UpdateWarning")) {
 					if (configGetter.getConfig().getBoolean("ConfigUpdate")) {
 						MessageUtils.send(player,"Please delete the main config and restart as you may be using an older version which could cause errors", NamedTextColor.DARK_RED);
